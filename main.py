@@ -37,26 +37,23 @@ def speech_to_text():
     return ""
 
 def translate_text(text, target_language="hi"):
-    url = "https://libretranslate.de/translate"
-
-    payload = {
-        "q": text,
-        "source": "en",
-        "target": target_language,
-        "format": "text"
-    }
-
     try:
-        response = requests.post(url, data=payload, timeout=10)
+        url = "https://translate.googleapis.com/translate_a/single"
+        params = {
+            "client": "gtx",
+            "sl": "en",
+            "tl": target_language,
+            "dt": "t",
+            "q": text
+        }
+        response = requests.get(url, params=params, timeout=10)
         result = response.json()
-        translated = result["translatedText"]
+        translated = result[0][0][0]
         print(f"🌎 Translated Text: {translated}")
         return translated
-
     except Exception as e:
-        print("⚠️ Translation failed. Using original text.")
+        print("⚠️ Translation failed:", e)
         return text
-
 
 # ---------- LANGUAGE MENU ----------
 def display_language_options():
